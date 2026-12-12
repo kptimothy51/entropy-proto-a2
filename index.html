@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>23.3 Entropy Change (ΔS) — Live Classroom Hub</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      background: #f4f6f9;
+      color: #1a202c;
+      margin: 0;
+      padding: 24px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+    .card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    h1, h2 {
+      margin-top: 0;
+    }
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .time-display {
+      font-size: 2rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      background: #eef2ff;
+      color: #1e3a8a;
+      padding: 8px 16px;
+      border-radius: 8px;
+    }
+    button {
+      border: none;
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      background: #2563eb;
+      color: #fff;
+    }
+    button.secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+    .prompt-box {
+      background: #f8fafc;
+      border-left: 4px solid #2563eb;
+      padding: 14px;
+      border-radius: 6px;
+      margin-top: 12px;
+      white-space: pre-line;
+    }
+    .embed-placeholder {
+      border: 2px dashed #cbd5e1;
+      border-radius: 10px;
+      padding: 24px;
+      text-align: center;
+      color: #475569;
+      background: #f8fafc;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <h1>23.3 Entropy Change, ΔS — Focus & Check Hub</h1>
+      <p><strong>Reset rule:</strong> Do Not Disturb ON • Phone out of reach • Extra tabs closed.</p>
+      <div class="timer-box">
+        <div class="time-display" id="timer">01:00</div>
+        <button onclick="setTimer(30)">30s</button>
+        <button onclick="setTimer(60)">60s</button>
+        <button onclick="setTimer(90)">90s</button>
+        <button onclick="startTimer()">Start</button>
+        <button class="secondary" onclick="pauseTimer()">Pause</button>
+        <button class="secondary" onclick="resetTimer()">Reset</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Live Attention Check Prompt</h2>
+      <div class="timer-box">
+        <button class="secondary" onclick="showPrompt(0)">1. Warm-Up</button>
+        <button class="secondary" onclick="showPrompt(1)">2. Define S</button>
+        <button class="secondary" onclick="showPrompt(2)">3. Sign (+ / -)</button>
+        <button class="secondary" onclick="showPrompt(3)">4. ΔS° Practice</button>
+        <button class="secondary" onclick="showPrompt(4)">5. 3-Q Sprint</button>
+      </div>
+      <div class="prompt-box" id="promptDisplay"></div>
+    </div>
+
+    <div class="card">
+      <h2>Embedded Form / Live Poll</h2>
+      <!-- Replace this block with your Google Forms or Slido <iframe> embed code -->
+      <div class="embed-placeholder">
+        Paste your <strong>Google Forms</strong> or <strong>Slido</strong> &lt;iframe&gt; embed code here to display a live form or poll directly inside this page.
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const prompts = [
+      "WARM-UP (30s): In ONE word, what does 'spread' or 'disorder' look like in a crowded room?",
+      "CHECK 1 (30s): Type 1 if 'arrangements of particles and their energy' makes sense, or ? if you want one quick example.",
+      "RESET 2 (60s): Type + or - and a 3-word reason:\n1) H2O(l) -> H2O(s)\n2) CaCO3(s) -> CaO(s) + CO2(g)\n3) Cooling N2(g) from 50°C to 10°C",
+      "PRACTICE CHECK (60s): For CH4(g) + 2O2(g) -> CO2(g) + 2H2O(l), drop your ΔS° value, sign, and units in chat.",
+      "SPRINT (90s):\nQ1: I2(s) -> I2(g) — sign of ΔS + 1 sentence on particle/energy arrangements.\nQ2: Which has ΔS > 0? A) N2 + 3H2 -> 2NH3 | B) H2O(l) 80°C -> 20°C | C) CaCO3(s) -> CaO(s) + CO2(g)\nQ3: Confirm your ΔS° answer from Q4."
+    ];
+
+    let remaining = 60;
+    let defaultSec = 60;
+    let interval = null;
+
+    function renderTimer() {
+      const m = String(Math.floor(remaining / 60)).padStart(2, "0");
+      const s = String(remaining % 60).padStart(2, "0");
+      document.getElementById("timer").textContent = `${m}:${s}`;
+    }
+
+    function setTimer(sec) {
+      pauseTimer();
+      defaultSec = sec;
+      remaining = sec;
+      renderTimer();
+    }
+
+    function startTimer() {
+      if (interval) return;
+      interval = setInterval(() => {
+        if (remaining > 0) {
+          remaining--;
+          renderTimer();
+        } else {
+          pauseTimer();
+        }
+      }, 1000);
+    }
+
+    function pauseTimer() {
+      clearInterval(interval);
+      interval = null;
+    }
+
+    function resetTimer() {
+      pauseTimer();
+      remaining = defaultSec;
+      renderTimer();
+    }
+
+    function showPrompt(idx) {
+      document.getElementById("promptDisplay").textContent = prompts[idx];
+    }
+
+    showPrompt(0);
+    renderTimer();
+  </script>
+</body>
+</html>
